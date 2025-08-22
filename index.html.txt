@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hello Husband Game 💕</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Home Page -->
+  <section id="home">
+    <img src="https://i.imgur.com/uepKz8z.png" alt="Hello Kitty waving" class="kitty">
+    <h1>Hello Husband! 💖</h1>
+    <button onclick="showPage('quiz')">Start Quiz</button>
+    <button onclick="showPage('notes')">Love Notes 💌</button>
+    <button onclick="showPage('countdown')">Birthday Countdown 🎂</button>
+    <button onclick="showPage('game')">Mini Game 🎮</button>
+  </section>
+
+  <!-- Quiz Page -->
+  <section id="quiz" class="hidden">
+    <h2>💘 Relationship Quiz 💘</h2>
+    <div id="quiz-container"></div>
+    <button onclick="showPage('home')">Back</button>
+  </section>
+
+  <!-- Love Notes Page -->
+  <section id="notes" class="hidden">
+    <h2>💌 Tap the hearts & pizza 🍕</h2>
+    <div id="notes-container"></div>
+    <button onclick="showPage('home')">Back</button>
+  </section>
+
+  <!-- Countdown Page -->
+  <section id="countdown" class="hidden">
+    <h2>🎂 Birthday Countdown 🎂</h2>
+    <div id="timer"></div>
+    <button onclick="showPage('home')">Back</button>
+  </section>
+
+  <!-- Mini Game Page -->
+  <section id="game" class="hidden">
+    <h2>💕 Tap the floating hearts 💕</h2>
+    <div id="game-area"></div>
+    <button onclick="showPage('home')">Back</button>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

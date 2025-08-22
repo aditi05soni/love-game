@@ -1,0 +1,80 @@
+// Switch between pages
+function showPage(id) {
+  document.querySelectorAll("section").forEach(sec => sec.classList.add("hidden"));
+  document.getElementById(id).classList.remove("hidden");
+}
+
+// QUIZ QUESTIONS
+const quizQuestions = [
+  { q: "Where was our first date?", a: "Cafe 🍰" },
+  { q: "Who said I love you first? 💕", a: "Me 😘" },
+  { q: "Our favorite food together?", a: "Pizza 🍕" }
+];
+
+const quizContainer = document.getElementById("quiz-container");
+quizQuestions.forEach(item => {
+  let div = document.createElement("div");
+  div.innerHTML = `<p>${item.q}</p><button onclick="alert('Answer: ${item.a}')">Reveal 💖</button>`;
+  quizContainer.appendChild(div);
+});
+
+// LOVE NOTES
+const notes = [
+  "You are my sunshine ☀️",
+  "I love you more than pizza 🍕",
+  "You make my heart happy 💖"
+];
+const notesContainer = document.getElementById("notes-container");
+notes.forEach(note => {
+  let btn = document.createElement("button");
+  btn.innerText = "❤️";
+  btn.onclick = () => alert(note);
+  notesContainer.appendChild(btn);
+});
+
+// BIRTHDAY COUNTDOWN
+function countdown() {
+  let birthday = new Date("2025-12-01"); // 🎂 change to his birthday
+  let now = new Date();
+  let diff = birthday - now;
+
+  let days = Math.floor(diff / (1000 * 60 * 60 * 24));
+  let hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+  let minutes = Math.floor((diff / 1000 / 60) % 60);
+  let seconds = Math.floor((diff / 1000) % 60);
+
+  document.getElementById("timer").innerText =
+    `${days}d ${hours}h ${minutes}m ${seconds}s`;
+
+  if (diff <= 0) {
+    document.getElementById("timer").innerText = "🎉 Happy Birthday Love! 🎉";
+  }
+}
+setInterval(countdown, 1000);
+
+// MINI GAME (Floating hearts)
+const gameArea = document.getElementById("game-area");
+function spawnHeart() {
+  let heart = document.createElement("div");
+  heart.innerText = "💖";
+  heart.style.position = "absolute";
+  heart.style.left = Math.random() * 80 + "%";
+  heart.style.top = "0px";
+  heart.style.fontSize = "30px";
+  gameArea.appendChild(heart);
+
+  let fall = setInterval(() => {
+    let top = parseInt(heart.style.top);
+    heart.style.top = top + 5 + "px";
+    if (top > window.innerHeight - 100) {
+      clearInterval(fall);
+      heart.remove();
+    }
+  }, 100);
+
+  heart.onclick = () => {
+    alert("😘 Hug & Kiss!");
+    heart.remove();
+  };
+}
+setInterval(spawnHeart, 2000);
